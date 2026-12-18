@@ -3,7 +3,7 @@
   "base_class": "ENVITaskFromProcedure",
   "routine": "burnperimeter",
   "display_name": "Burn Perimeter (random forest)",
-  "description": "Maps the burn scar and fire perimeter from a pre-fire and a post-fire image (7 bands B2, B3, B4, B8, B8A, B11, B12 on one grid; Sentinel-2 L2A 0-1 reflectance or 0-10000). A random forest trained on the Pine Gulch (CO, 2020) and First Point (FL, 2026) fires classifies scene-normalised burn-change features; the fire is the burned area at the fire location. A training-free self-calibrating index gives a second opinion. Outputs: burn scar and perimeter rasters and shapefiles, and summary.txt with areas and warnings.",
+  "description": "Maps the burn scar and fire perimeter from a pre-fire and a post-fire image (7 bands B2, B3, B4, B8, B8A, B11, B12 on one grid; Sentinel-2 L2A 0-1 reflectance or 0-10000). A random forest trained on 81 US wildfires (WFIGS perimeters, 2020-2025, with hard negatives) classifies scene-normalised burn-change features; the fire is the burned area at the fire location. A training-free self-calibrating index gives a second opinion. Outputs: burn scar and perimeter rasters and shapefiles, and summary.txt with areas and warnings.",
   "revision": "1.0.0",
   "schema": "envitask_3.2",
   "parameters": [

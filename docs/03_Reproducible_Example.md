@@ -25,7 +25,7 @@ This example reproduces the published results for both development fires. Path A
 
 All four are Sentinel-2 L2A median composites from Planetary Computer: 20 m, 7 bands (B2, B3, B4, B8, B8A, B11, B12), 0–1 reflectance, SCL-masked, pre and post on one UTM grid per fire.
 
-Reference perimeters: `Codes\Data\pine_gulch_fire_peri.gpkg` (WFIGS) and `envi_tool\training_data\FirstPoint_NV5_slide_boundary.gpkg`.
+Reference perimeters: `Codes\Data\pine_gulch_fire_peri.gpkg` (WFIGS), also as `envi_tool\validation\references\test_PineGulch_CO_2020.shp`, and the NV5 slide boundary `envi_tool\validation\references\test_FirstPoint_FL_2026.shp`.
 
 ### Run from the Toolbox
 
@@ -52,30 +52,42 @@ t.Execute
 PRINT, t.OUTPUT_SUMMARY
 ```
 
-`idl\run_examples.pro` runs both fires in one call and writes `envi_tool\examples\PineGulch\` and `envi_tool\examples\FirstPoint\`.
+`idl\run_examples.pro` runs both fires in one call (Path A inputs and fire locations) and writes `envi_tool\examples\PineGulch\` and `envi_tool\examples\FirstPoint\`.
 
 ### Expected outputs
 
 Model: `model_HNM1500` (100-fire random forest with hard negatives, 15 December 2026), grouping gap 200 m.
 
-| | Pine Gulch | First Point |
+| | Pine Gulch\* | First Point |
 | --- | --- | --- |
-| Burned ground (burn scar) | *refresh with `run_examples`* | 2,659.8 ha |
-| Area inside perimeter | *refresh* | 2,972.8 ha |
-| Unburned islands ≥ 2 ha inside | *refresh* | 86.9 ha |
-| Second-opinion perimeter area | *refresh* | 2,581.3 ha |
-| Agreement, RF vs second opinion (IoU) | *refresh* | 0.72 |
-| Warnings | *refresh* | none |
-| Run time (features + classification + clean-up) | *refresh* | 40.8 s |
-| Accuracy vs reference: IoU / F1 | *refresh* | 0.743 / 0.852 |
-| Accuracy vs reference: precision / recall | *refresh* | 0.932 / 0.786 |
-| Boundary F-score, 60 m / 150 m | *refresh* | 0.393 / 0.649 |
+| Burned ground (burn scar) | 49,846.3 ha | 2,659.8 ha |
+| Area inside perimeter | 53,652.6 ha | 2,972.8 ha |
+| Unburned islands ≥ 2 ha inside | 2,466.0 ha | 86.9 ha |
+| Second-opinion perimeter area | 64,049.0 ha | 2,581.3 ha |
+| Agreement, RF vs second opinion (IoU) | 0.84 | 0.72 |
+| Warnings | none | none |
+| Run time (features + classification + clean-up) | 28.5 s | 40.8 s |
+| Accuracy vs reference: IoU / F1 | 0.936 / 0.967 | 0.743 / 0.852 |
+| Accuracy vs reference: precision / recall | 0.990 / 0.945 | 0.932 / 0.786 |
+| Boundary F-score, 60 m / 150 m | 0.630 / 0.736 | 0.393 / 0.649 |
 
-The First Point column comes from the ENVI validation run (`model_HNM1500\validation\test_FirstPoint_FL_2026\`), which used exactly these inputs and this fire location. For Pine Gulch the validation run used the 100-fire dataset's composites (post-fire window to 6 November) and the WFIGS point of origin; there the tool gave IoU 0.936 / F1 0.967 against the WFIGS perimeter (53,653 ha, 0.95×).
+Both columns come from the ENVI validation runs (`model_HNM1500\validation\test_*\summary.txt`). The First Point run used exactly the Path A inputs and fire location. \*The Pine Gulch run used the 100-fire dataset's composites (`fire_dataset\imagery\test\test_PineGulch_CO_2020\`: pre 1 June – 26 July, post 25 September – 6 November 2020) and the WFIGS point of origin (−108.5172, 39.4168); Path A's slightly shorter post-fire window and different point can change the Pine Gulch areas by a few percent.
 
 Files written to each output folder: `perimeter.shp` (+ `.dbf`, `.shx`, `.prj`), `burn_scar.shp`, `perimeter.dat`, `burn_scar.dat`, `rf_burned.dat`, `selfcal_perimeter.dat`, `features_Zc.dat`, `mask.dat`, `dnbr_rbr.dat`, `zscore_combo.dat`, `summary.txt`, and with a reference `accuracy.txt` and `accuracy_agreement.dat`.
 
 Neither fire was used to train the current model, so these are independent results. `04_Validation_Report.md` adds 19 more unseen fires.
+
+## The `examples\` folder
+
+`envi_tool\examples\` holds the two runs recorded for the tutorial videos: the download tool with 30-day windows (Pine Gulch pre 1–30 July, post 24 September – 23 October 2020; First Point pre 13 January – 11 February, post 16 February – 17 March 2026), then Burn Perimeter **without a fire location**, so each `summary.txt` carries the "no fire location given" warning. Against the same references they gave:
+
+| | Pine Gulch | First Point |
+| --- | --- | --- |
+| Area inside perimeter (ratio to reference) | 54,393 ha (0.97×) | 4,665 ha (1.32×) |
+| IoU / F1 | 0.940 / 0.969 | 0.706 / 0.827 |
+| Precision / recall | 0.985 / 0.954 | 0.727 / 0.961 |
+
+The First Point over-mapping shows why the fire location matters near farmland. Running `run_examples` replaces these folders with Path A runs.
 
 ## Path B: from scratch with the download tool
 

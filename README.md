@@ -59,14 +59,12 @@ Sentinel-2 L2A (Planetary Computer)
 | `install\` | Files to copy into ENVI |
 | `idl\` | IDL source of both tools, training and build scripts, ENVI task definitions |
 | `python\` | Training-label builder and the scikit-learn reference model |
-| `model_HNM1500\` | Final random-forest model (100-fire, hard negatives), training report and validation runs |
-| `model_Zc\` | Earlier two-fire model (kept for reference) |
-| `validation\` | Validation fire list and reference perimeters used by `validate_hnm` |
-| `training_data\` | Label rasters and the georeferenced NV5 First Point boundary |
-| `examples\` | Outputs for Pine Gulch and First Point |
+| `model_HNM1500\` | Final random-forest model (81 training fires, hard negatives), training report and the 21 validation runs |
+| `validation\` | Validation fire list and the 21 reference perimeters used by `validate_hnm` (including the georeferenced NV5 First Point boundary) |
+| `examples\` | Tutorial runs for Pine Gulch and First Point (download tool, then Burn Perimeter) |
 | `docs\` | This documentation |
 
-Shared routines live in `..\model_comparison\idl\` (`bs_core.pro`, `bs_envi.pro`); the download script in `..\Codes\s2_burn_composite.py`; the experiments behind the design in `..\lofo_experiment\` and `..\model_comparison\`.
+The earlier two-fire model and its label rasters are not in this package (see the Google Drive link below). Shared routines live in `..\model_comparison\idl\` (`bs_core.pro`, `bs_envi.pro`); the download script in `..\Codes\s2_burn_composite.py`; the experiments behind the design in `..\lofo_experiment\` and `..\model_comparison\`.
 
 ## Team
 
@@ -79,8 +77,9 @@ ASPRS UNC Charlotte Student Chapter, University of North Carolina at Charlotte.
 - Morgan Williams, MA student, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Director of Social Media
 - Josiah Williams, MA student, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Director of Technology
 
-- Dr. Gang Chen, Professor, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Advisor
+Advisor:
 
+- Dr. Gang Chen, Professor, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Advisor
 
 ## Data and credits
 
@@ -90,3 +89,4 @@ ASPRS UNC Charlotte Student Chapter, University of North Carolina at Charlotte.
 - First Point reference: NV5 GeoChallenge kickoff presentation, 21 October 2026.
 - Table Rock reference: NIFS 2025 wildfire perimeters.
 - Software: ENVI 6.3 and IDL (NV5 Geospatial); Python packages pystac-client, planetary-computer, odc-stac, rioxarray, geopandas, dask, rasterio.
+- Trained model, training and validation data: [Google Drive](https://drive.google.com/drive/folders/1aHOaicZEkEFp8sXnNIHqVJqF5Amp1ZTc?usp=sharing)

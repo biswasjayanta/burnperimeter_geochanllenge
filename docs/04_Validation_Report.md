@@ -36,10 +36,10 @@ All metrics compare the tool's outer perimeter (holes filled) with the reference
    - **Validation fires:** 19 more WFIGS fires, used to choose settings.
    - **Test fires:** Pine Gulch and First Point, used for reporting only.
    - **How it was scored:** the installed tool, run end to end in ENVI (`validate_hnm`), with its own accuracy check against each fire's reference perimeter.
-1. **Leave one fire out.** Train on one fire, score on the other. This is the only design in which the scored fire is completely unseen, and the two fires differ in climate, vegetation, elevation and season.
+1. **Leave one fire out (earlier two-fire development).** Train on one fire, score on the other. In the two-fire setting this was the only design in which the scored fire was completely unseen, and the two fires differ in climate, vegetation, elevation and season.
 2. **Spatial hold-out within Pine Gulch.** Train on the west 70%, score on the east 30%, with a 1 km gap. Used to choose features and classifier.
-3. **End-to-end tool runs.** The installed ENVI tool on both development fires. Both were in training, so this confirms the pipeline rather than measuring generalisation.
-4. **Third-fire trial.** Table Rock (South Carolina, March 2025), a fire used in no step of development.
+3. **End-to-end tool runs (earlier two-fire model).** The installed ENVI tool on both development fires. Both were in that model's training, so this confirmed the pipeline rather than measuring generalisation. (The final model was trained on neither; see design 0.)
+4. **Third-fire trial (earlier two-fire model).** Table Rock (South Carolina, March 2025), a fire used in no step of development.
 5. **Code equivalence.** The IDL routines that do not call ENVI were run in GDL and compared with the Python reference implementation.
 
 ## 2. Results
@@ -235,4 +235,4 @@ A complete run on a fire not used in development: download tool, then Burn Perim
 - Final tool on 21 unseen fires: `validate_hnm` in IDL (`idl\train_final_hnm.pro`); results in `model_HNM1500\validation\` (`validation_summary.csv`, one folder per fire with `summary.txt` and `accuracy.txt`).
 - Setting selection (Python twin): `rf100_model\` (`model_report.md`, `perimeter_eval\`, `experiments\results\sweep_review.md`, `experiments\results\hnm1500_grid\grid_review.md`).
 - End-to-end runs: `03_Reproducible_Example.md`, or `run_examples` in IDL.
-- Table Rock trial: `envi_tool\TestRun4\` (`download_summary.txt`, `summary.txt`, `accuracy.txt`, `*_scenes.csv`).
+- Table Rock trial: run outputs (`download_summary.txt`, `summary.txt`, `accuracy.txt`, `*_scenes.csv`) are not included in this package.

@@ -19,7 +19,8 @@ GEE_Pine_Gulch\
    ├─ docs\                        this documentation
    ├─ idl\
    │  ├─ bs_zr.pro                 Zc features (and the rejected ring variant, NORM='ring')
-   │  ├─ train_final_zr.pro        trains the final ENVI random forest
+   │  ├─ train_final_hnm.pro       trains the final 100-fire forest (train_final_hnm) and validates it (validate_hnm)
+   │  ├─ train_final_zr.pro        trains the earlier two-fire forest
    │  ├─ burnperimeter.pro         the Burn Perimeter task routine
    │  ├─ BurnPerimeter.task        its ENVI task definition
    │  ├─ bs_s2download.pro         the download task routine and Python discovery
@@ -29,9 +30,9 @@ GEE_Pine_Gulch\
    │  ├─ run_examples.pro          both development fires end to end
    │  └─ diag_classify.pro         classification diagnostic (kept for reference)
    ├─ python\                      label building and the scikit-learn twin of the model
-   ├─ training_data\               label rasters, NV5 slide boundary
-   ├─ model_Zc\                    final model (model_RF.json) and model_report.txt
-   ├─ examples\                    outputs of run_examples
+   ├─ model_HNM1500\               final model (model_RF.json), model_report.txt, training\, validation\
+   ├─ validation\                  validation fire list and reference perimeters (incl. NV5 slide boundary)
+   ├─ examples\                    tutorial runs (run_examples overwrites them)
    └─ install\                     what users copy into ENVI (built by build_burnperimeter)
 ```
 
@@ -45,6 +46,7 @@ CD, root
 .compile 'model_comparison\idl\bs_core.pro'
 .compile 'model_comparison\idl\bs_envi.pro'
 .compile 'envi_tool\idl\bs_zr.pro'
+.compile 'envi_tool\idl\train_final_hnm.pro'
 .compile 'envi_tool\idl\train_final_zr.pro'
 .compile 'envi_tool\idl\burnperimeter.pro'
 .compile 'envi_tool\idl\bs_s2download.pro'
@@ -53,7 +55,9 @@ CD, root
 .compile 'envi_tool\idl\build_burnperimeter.pro'
 ```
 
-## Retrain the model
+## Retrain the earlier two-fire model (reference only)
+
+Its inputs (`training_data\`) and output (`model_Zc\`) are not in the shared package; they are in `envi_tool_not_shared\` and on the project Google Drive.
 
 ```idl
 train_final_zr, root            ; add /REBUILD to recompute the features
@@ -85,7 +89,7 @@ build_burnperimeter, root    ; packs model_HNM1500\model_RF.json
 - **Python twin, validation fires:** mean perimeter IoU 0.771; the earlier tool setup scored 0.746.
 - **Python twin, test fires:** Pine Gulch 0.935, First Point 0.743.
 - **Checked:** the IDL clean-up with the 200 m gap gives the same perimeter as the Python version, pixel for pixel (GDL test, Salt Lake and Phinney Lake).
-- **Backup:** the version before this change is `idl\burnperimeter_before_hnm1500.pro`.
+- **Backup:** the version before this change, `burnperimeter_before_hnm1500.pro`, is kept outside the shared package (`envi_tool_not_shared\idl\`).
 
 ## Run the examples
 
@@ -140,3 +144,4 @@ The array routines in `bs_core.pro` and `bs_zr.pro` make no ENVI calls and run i
 | 11 Dec | Fire chosen by location | The largest patch at First Point was farmland |
 | 11 Dec | Second opinion 5 / 1.5 σ, warning below IoU 0.5 | At 5 / 2 σ it mapped 0.05× of the marsh burn |
 | 11 Dec | Automatic Python discovery and package install | Users without the right Python could not run the download |
+| 15 Dec | Replace the two-fire model with the 100-fire HNM-1500 forest (81 training fires, 1,500 hard negatives per fire, threshold 0.5, 200 m gap) | Validation mean perimeter IoU 0.746 → 0.771; Pine Gulch 0.924 → 0.936; First Point 0.719 → 0.743 |

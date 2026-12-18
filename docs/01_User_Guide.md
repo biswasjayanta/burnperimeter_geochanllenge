@@ -57,7 +57,7 @@ If you came from the download tool, the images and the fire location are already
 | Output folder | Click **Browse** and pick a folder |
 | Reference perimeter (optional) | An official perimeter shapefile, if you want an accuracy report. Leave empty to skip. |
 
-Click **OK**. Processing takes 10–30 seconds for a typical fire. The new perimeter is drawn over the post-fire image.
+Click **OK**. Processing takes 20–40 seconds for a typical fire. The new perimeter is drawn over the post-fire image.
 
 ## 4. Read the results
 
