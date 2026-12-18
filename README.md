@@ -16,7 +16,7 @@ Burn Perimeter turns a pre-fire and a post-fire Sentinel-2 image into a clean, c
 | First Point, FL (2026) | NV5 boundary, 3,526 ha | 2,973 ha | 0.743 | 0.852 |
 | 19 validation fires, 15 states | WFIGS perimeters | — | 0.771 (mean) | 0.840 (mean) |
 
-Neither competition fire, nor any validation fire, was used to train the model (ENVI tool runs, 15 December 2026; details in the validation report).
+Neither competition fire, nor any validation fire, was used to train the model (ENVI tool runs, 18 December 2026; details in the validation report).
 
 ## Documentation
 
