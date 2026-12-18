@@ -79,6 +79,8 @@ ASPRS UNC Charlotte Student Chapter, University of North Carolina at Charlotte.
 - Morgan Williams, MA student, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Director of Social Media
 - Josiah Williams, MA student, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Director of Technology
 
+- Dr. Gang Chen, Professor, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Advisor
+
 
 ## Data and credits
 
