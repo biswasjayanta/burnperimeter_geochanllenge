@@ -73,7 +73,12 @@ Shared routines live in `..\model_comparison\idl\` (`bs_core.pro`, `bs_envi.pro`
 ASPRS UNC Charlotte Student Chapter, University of North Carolina at Charlotte.
 
 - Jayanta Biswas, PhD student, Department of Geography and Earth Sciences: workflow design, model development, ENVI tool
-- Other team members and the chapter's point of contact: *to be added*
+- Sam Penry, MA student, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter President
+- Alden Sanderson, MA student, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Secretary
+- Carmen Palao, BS student, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Treasurer
+- Morgan Williams, MA student, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Director of Social Media
+- Josiah Williams, MA student, Department of Earth Environmental and Geographical Sciences, UNC Charlotte ASPRS Chapter Director of Technology
+
 
 ## Data and credits
 
