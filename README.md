@@ -90,3 +90,4 @@ ASPRS UNC Charlotte Student Chapter, University of North Carolina at Charlotte.
 - First Point reference: NV5 GeoChallenge kickoff presentation, 21 October 2026.
 - Table Rock reference: NIFS 2025 wildfire perimeters.
 - Software: ENVI 6.3 and IDL (NV5 Geospatial); Python packages pystac-client, planetary-computer, odc-stac, rioxarray, geopandas, dask, rasterio.
+- Download the model trained and validation data [Google Drive](https://drive.google.com/drive/folders/1aHOaicZEkEFp8sXnNIHqVJqF5Amp1ZTc?usp=sharing)
