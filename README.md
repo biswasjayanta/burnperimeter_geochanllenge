@@ -28,6 +28,7 @@ Neither competition fire, nor any validation fire, was used to train the model (
 | [04 Validation Report](docs/04_Validation_Report.md) | References, metrics, cross-fire tests, third-fire trial | Analytic performance |
 | [05 Assumptions and Limitations](docs/05_Assumptions_and_Limitations.md) | What the method assumes and where it can fail | Documentation |
 | [06 Developer Guide](docs/06_Developer_Guide.md) | Retraining, rebuilding, code map, design decisions | Repeatability |
+| [ArcGIS Story Maps](https://arcg.is/14T9zz3) | Brief Documentation, maps, model description, results | Documentation |
 
 ## Quick start
 
